@@ -26,11 +26,11 @@
     "links": [
       {
         "label": "Play",
-        "url": "https://rseaver06-ui.github.io/plant-floor-detective/"
+        "url": "https://the-grumpymonk.github.io/plant-floor-detective/"
       },
       {
         "label": "Code",
-        "url": "https://github.com/rseaver06-ui/plant-floor-detective"
+        "url": "https://github.com/the-grumpymonk/plant-floor-detective"
       }
     ],
     "started": "2026-11",
@@ -61,7 +61,7 @@
       {
         "tool": "Grok",
         "did": "code",
-        "hours": 0.2,
+        "hours": 0.7,
         "tokens": null,
         "basis": "tracked"
       }
@@ -71,7 +71,7 @@
     "links": [
       {
         "label": "Code",
-        "url": "https://github.com/rseaver06-ui/rseaver06-ui.github.io"
+        "url": "https://github.com/the-grumpymonk/the-grumpymonk.github.io"
       }
     ],
     "started": "2026-11",
@@ -118,11 +118,11 @@
     "links": [
       {
         "label": "Code",
-        "url": "https://github.com/rseaver06-ui/arch-breaker-2"
+        "url": "https://github.com/the-grumpymonk/arch-breaker-2"
       },
       {
         "label": "Install",
-        "url": "https://github.com/rseaver06-ui/arch-breaker-2-plugin"
+        "url": "https://github.com/the-grumpymonk/arch-breaker-2-plugin"
       }
     ],
     "started": "2026-11",

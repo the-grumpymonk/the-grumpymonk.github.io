@@ -1,6 +1,6 @@
 # The Workshop: rules for adding projects
 
-This repo is a personal project portfolio, published with GitHub Pages at https://rseaver06-ui.github.io/.
+This repo is a personal project portfolio, published with GitHub Pages at https://the-grumpymonk.github.io/.
 More than one AI coding tool edits it (Claude, Grok and others). Follow these rules exactly so every entry looks and reads the same.
 
 ## The one rule that matters most
