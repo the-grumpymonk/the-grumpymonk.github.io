@@ -192,6 +192,13 @@
         "hours": 2.1,
         "tokens": null,
         "basis": "commits"
+      },
+      {
+        "tool": "Codex",
+        "did": "code",
+        "hours": 10.0,
+        "tokens": null,
+        "basis": "estimate"
       }
     ],
     "color": "orange",
