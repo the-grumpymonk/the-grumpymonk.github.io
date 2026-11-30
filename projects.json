@@ -275,11 +275,11 @@
   },
   {
     "id": "kid-safe-tv-launcher",
-    "title": "Kid-Safe TV Launcher",
+    "title": "Family TV",
     "status": "deployed",
     "kind": "app",
-    "tagline": "A TV home screen where an AI agent helps pick what my kids can watch.",
-    "about": "An AI agent shapes what my kids can watch: no Shorts, negative or dangerous videos get blocked, and good ones get highlighted. A chores list unlocks videos after school. Long videos work too.",
+    "tagline": "A TV that shows each kid only the videos you choose.",
+    "about": "Tell your TV exactly which videos each child in the family can watch. A parent portal sets time limits and downtime, unlocks videos when to-do lists are done, blocks Shorts, and more.",
     "use_case": "For parents who want a say in what their kids watch, with chores done before screen time.",
     "stack": [
       "Android",
