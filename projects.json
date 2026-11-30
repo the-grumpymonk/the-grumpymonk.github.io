@@ -167,20 +167,29 @@
   },
   {
     "id": "primordial",
-    "title": "Primordial",
+    "title": "Stonefang Arena",
     "status": "in-progress",
     "kind": "game",
-    "tagline": "A deck-building card game where dinosaurs do the fighting.",
-    "about": "Early days. The card art pipeline is up and running, starting with the Scarred Tyrant: a T. rex roaring in front of a volcano. The game itself will be a web app.",
-    "use_case": "A dino card battler to play right in the browser.",
+    "tagline": "A prehistoric deck-builder: dinos vs. cave folk vs. time travelers.",
+    "about": "Pick Thunderclaw, Emberkin or Chrononauts and build a deck to beat an AI rival before the meteor lands. The card art is being redone in a bright inked graphic-novel style. The picture is a gameplay mockup.",
+    "use_case": "A quick 5-7 minute card battle against the computer, right in the browser.",
     "stack": [
-      "Web app (planned)"
+      "HTML",
+      "CSS",
+      "JavaScript"
     ],
     "effort": [
       {
+        "tool": "Claude Opus 5.5",
+        "did": "code",
+        "hours": 2.9,
+        "tokens": 49040459,
+        "basis": "reported"
+      },
+      {
         "tool": "Grok",
         "did": "art",
-        "hours": 0.5,
+        "hours": 2.1,
         "tokens": null,
         "basis": "commits"
       }
@@ -188,9 +197,9 @@
     "color": "orange",
     "image": "img/primordial.jpg",
     "links": [],
-    "started": "2026-11",
+    "started": "2026-05",
     "updated": "2026-11",
-    "note": "Card art by Grok so far. Coding tool TBD."
+    "note": "Playable prototype still in the works. New card art is landing a batch at a time."
   },
   {
     "id": "arch-breaker",
