@@ -88,6 +88,8 @@ th{background:#dcdcdc;font-weight:700}
 td.n,th.n{text-align:right;white-space:nowrap}
 tfoot td{font-weight:700;background:#ffffe1}
 .basis{display:block;font-size:11px;color:#555}
+.toknote{text-align:center;font:13px/1.4 var(--ui);color:#ccc;margin:8px 0 0}
+.tokstar{color:var(--yellow);font:700 18px/1 var(--ui);margin-left:2px;vertical-align:top}
 .meta{margin:0 0 10px;font-size:13px}
 .sticky{margin:0 0 10px;padding:6px 8px;background:#ffffa8;border:1px solid #c8c060;font:700 15px/1.3 var(--comic);color:#333;transform:rotate(-.7deg);box-shadow:2px 2px 0 rgba(0,0,0,.25)}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
@@ -113,6 +115,7 @@ footer .badge b{color:var(--navy)}
     <p class="welcome">Welcome to my corner of the web! These are the games and tools I build because I <em>want to play with them</em>. Some are done, some are under construction, and a few are up in the attic.</p>
     <div class="marquee" aria-hidden="true"><span>★ Welcome to The Workshop ★ Built with AI coding partners ★ Every window is a real project ★ Best viewed with your eyes open ★ Thanks for stopping by! ★</span></div>
     <div class="counters" id="counters"></div>
+    <p class="toknote" id="toknote">* Best-guess estimates from available tool logs.</p>
     <p class="tools-line" id="tools-line"></p>
     <nav class="ring" aria-label="Jump to a shelf"><a href="#deployed">[ Deployed ]</a><a href="#in-progress">[ Under Construction ]</a><a href="#archived">[ The Attic ]</a></nav>
   </header>
@@ -121,6 +124,7 @@ footer .badge b{color:var(--navy)}
   <hr class="rainbow">
   <footer>
     <div><span class="badge">Best viewed at <b>800×600</b></span><span class="badge">Made with <b>Notepad</b>*</span><span class="badge">100% <b>handmade</b> HTML</span></div>
+    <p>* Token figures are best-guess estimates from available tool logs.</p>
     <p>* Not really Notepad. Every window on this page is generated from <code>projects.json</code>.</p>
   </footer>
 </div>
@@ -226,6 +230,7 @@ function bootTicker(){
 function stat(kind,v){
   if(v==null) return '<td class="n">—</td>';
   const shown=kind==='h'?hrs(v):tok(v);
+  if(kind==='k') return `<td class="n" aria-label="${esc(shown)} (best-guess estimate from available tool logs)">${esc(shown)}*</td>`;
   return `<td class="n" aria-label="${esc(shown)}">${esc(shown)}</td>`;
 }
 const fmtMonth=m=>{const [y,mo]=String(m||'').split('-');const d=new Date(+y,+mo-1,1);return isNaN(d)?esc(m):d.toLocaleString('en-US',{month:'short',year:'numeric'})};
@@ -283,7 +288,7 @@ function win(p){
       <p class="tag">${esc(p.tagline)}</p>
       <p class="about">${esc(p.about)}</p>
       <fieldset><legend>What it's for</legend>${esc(p.use_case)}</fieldset>
-      <fieldset><legend>Who built it</legend><table><thead><tr><th>Who</th><th>Did</th><th class="n">Time</th><th class="n">Tokens</th></tr></thead><tbody>${rows}</tbody>${foot}</table></fieldset>
+      <fieldset><legend>Who built it</legend><table><thead><tr><th>Who</th><th>Did</th><th class="n">Time</th><th class="n">Tokens*</th></tr></thead><tbody>${rows}</tbody>${foot}</table></fieldset>
       <p class="meta"><b>Built in:</b> ${(p.stack||[]).map(esc).join(', ')}</p>
       ${p.note?`<p class="sticky">${esc(p.note)}</p>`:''}
       ${links?`<div class="btns">${links}</div>`:'<p class="nolink">No public demo yet.</p>'}
@@ -305,7 +310,7 @@ function render(list){
   const tokStart=reduced?tokToTenths:Math.max(0,tokToTenths-COUNT_UP_STEPS);
   const hourWidth=Math.max(4,String(Math.floor(hourToTenths/10)).length);
   document.getElementById('counters').innerHTML=
-    `<div class="ctr">Projects<br>${odo(list.length,3)}</div><div class="ctr">Hours logged<br><span class="odo" id="hours-odo" data-to="${hourTarget}" data-width="${hourWidth}" aria-label="${hourTarget} hours">${hourBoxes(hourStart,hourWidth)}</span></div><div class="ctr">Tokens burned<br><span class="odo" id="tokens-odo" data-to="${T}" aria-label="${esc(tok(T))}"><b>${esc(formatTokTenths(tokStart,T))}</b></span></div>`;
+    `<div class="ctr">Projects<br>${odo(list.length,3)}</div><div class="ctr">Hours logged<br><span class="odo" id="hours-odo" data-to="${hourTarget}" data-width="${hourWidth}" aria-label="${hourTarget} hours">${hourBoxes(hourStart,hourWidth)}</span></div><div class="ctr">Tokens burned*<br><span class="odo" id="tokens-odo" data-to="${T}" aria-label="${esc(tok(T))} (best-guess estimate from available tool logs)"><b>${esc(formatTokTenths(tokStart,T))}</b></span><span class="tokstar" aria-hidden="true">*</span></div>`;
   document.getElementById('tools-line').textContent=`AI coding partners so far: ${tools.join(' · ')}`;
   document.getElementById('shelves').innerHTML=SHELVES.map(s=>{
     const items=list.filter(p=>p.status===s.key).sort(byUpd);
