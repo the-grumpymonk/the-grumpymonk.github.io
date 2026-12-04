@@ -283,7 +283,7 @@ function win(p){
       <p class="tag">${esc(p.tagline)}</p>
       <p class="about">${esc(p.about)}</p>
       <fieldset><legend>What it's for</legend>${esc(p.use_case)}</fieldset>
-      <fieldset><legend>Who built it</legend><table><thead><tr><th>AI tool</th><th>Did</th><th class="n">Time</th><th class="n">Tokens</th></tr></thead><tbody>${rows}</tbody>${foot}</table></fieldset>
+      <fieldset><legend>Who built it</legend><table><thead><tr><th>Who</th><th>Did</th><th class="n">Time</th><th class="n">Tokens</th></tr></thead><tbody>${rows}</tbody>${foot}</table></fieldset>
       <p class="meta"><b>Built in:</b> ${(p.stack||[]).map(esc).join(', ')}</p>
       ${p.note?`<p class="sticky">${esc(p.note)}</p>`:''}
       ${links?`<div class="btns">${links}</div>`:'<p class="nolink">No public demo yet.</p>'}
@@ -296,7 +296,7 @@ function render(list){
   const byUpd=(a,b)=>String(b.updated).localeCompare(String(a.updated))||a.title.localeCompare(b.title);
   const all=list.flatMap(p=>Array.isArray(p.effort)?p.effort:[]);
   const H=sum(all,'hours')||0,T=sum(all,'tokens')||0;
-  const tools=[...new Set(all.map(e=>e.tool))];
+  const tools=[...new Set(all.filter(e=>e.tool!=='Ric').map(e=>e.tool))];
   const hourToTenths=Math.max(0,Math.round(H*10));
   const hourTarget=(hourToTenths/10).toFixed(1);
   const tokToTenths=tokTenths(T);

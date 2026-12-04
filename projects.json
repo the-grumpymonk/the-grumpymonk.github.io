@@ -19,6 +19,13 @@
         "hours": 2.1,
         "tokens": 29000000,
         "basis": "tracked"
+      },
+      {
+        "tool": "Ric",
+        "did": "design",
+        "hours": 1.5,
+        "tokens": null,
+        "basis": "estimate"
       }
     ],
     "color": "blue",
@@ -64,6 +71,13 @@
         "hours": 0.7,
         "tokens": null,
         "basis": "tracked"
+      },
+      {
+        "tool": "Ric",
+        "did": "design",
+        "hours": 3.0,
+        "tokens": null,
+        "basis": "estimate"
       }
     ],
     "color": "teal",
@@ -111,6 +125,13 @@
         "hours": 0.5,
         "tokens": null,
         "basis": "estimate"
+      },
+      {
+        "tool": "Ric",
+        "did": "design",
+        "hours": 3.0,
+        "tokens": null,
+        "basis": "estimate"
       }
     ],
     "color": "purple",
@@ -154,6 +175,13 @@
         "tool": "Grok",
         "did": "testing",
         "hours": 0.5,
+        "tokens": null,
+        "basis": "estimate"
+      },
+      {
+        "tool": "Ric",
+        "did": "design",
+        "hours": 10.0,
         "tokens": null,
         "basis": "estimate"
       }
@@ -206,6 +234,13 @@
         "hours": 0.4,
         "tokens": null,
         "basis": "tracked"
+      },
+      {
+        "tool": "Ric",
+        "did": "design",
+        "hours": 17.0,
+        "tokens": null,
+        "basis": "estimate"
       }
     ],
     "color": "orange",
@@ -250,6 +285,13 @@
         "hours": 1.5,
         "tokens": null,
         "basis": "estimate"
+      },
+      {
+        "tool": "Ric",
+        "did": "design",
+        "hours": 5.0,
+        "tokens": null,
+        "basis": "estimate"
       }
     ],
     "color": "green",
@@ -278,6 +320,13 @@
         "tool": "Grok",
         "did": "code",
         "hours": 5.0,
+        "tokens": null,
+        "basis": "estimate"
+      },
+      {
+        "tool": "Ric",
+        "did": "design",
+        "hours": 4.0,
         "tokens": null,
         "basis": "estimate"
       }
@@ -310,6 +359,13 @@
         "hours": 8.0,
         "tokens": null,
         "basis": "estimate"
+      },
+      {
+        "tool": "Ric",
+        "did": "design",
+        "hours": 7.0,
+        "tokens": null,
+        "basis": "estimate"
       }
     ],
     "color": "pink",
@@ -339,6 +395,13 @@
         "hours": 7.0,
         "tokens": null,
         "basis": "tracked"
+      },
+      {
+        "tool": "Ric",
+        "did": "design",
+        "hours": 4.5,
+        "tokens": null,
+        "basis": "estimate"
       }
     ],
     "color": "red",
@@ -365,6 +428,13 @@
         "tool": "Grok",
         "did": "code",
         "hours": 2.0,
+        "tokens": null,
+        "basis": "estimate"
+      },
+      {
+        "tool": "Ric",
+        "did": "design",
+        "hours": 1.5,
         "tokens": null,
         "basis": "estimate"
       }
