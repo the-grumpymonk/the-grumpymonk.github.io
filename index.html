@@ -138,7 +138,11 @@ const SHELVES=[
 const COLORS={red:'#c0392b',orange:'#d35400',yellow:'#b7950b',green:'#1e8449',teal:'#138d75',blue:'#1f4fbf',purple:'#7d3cb5',pink:'#c2185b'};
 const EXT={game:'exe',tool:'exe',app:'htm',plugin:'dll',experiment:'bat',art:'bmp'};
 const BASIS={reported:'reported by the tool',tracked:'session times',commits:'from commits',estimate:'rough estimate'};
-const COUNT_UP_STEPS=15; // owner-chosen: start 15 tenths below the stored total, then stop
+const COUNT_UP_CENTS=150; // start 1.50 below the stored total (old 15 tenths), then tick hundredths
+const HOURS_TICK_MS=150; // same hours-per-second as the old 0.1 / 1500ms, with finer steps
+const TOK_TICK_MS=80; // slower than a strict 40ms so 11,024.50K → 11,024.51K is readable
+const PROJ_TICK_MS=400;
+const PROJ_COUNT_UP=5;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\//.test(String(u||''))?u:'#';
 const hrs=h=>{
@@ -152,59 +156,69 @@ const tok=t=>{
   if(n<1000) return String(Math.round(n));
   return Math.round(n/1000).toLocaleString('en-US')+'K';
 };
-const tokTenths=t=>{
+const tokK=t=>{
   const n=Number(t)||0;
-  if(n<1000) return Math.round(n)*10;
-  return Math.round(n/1000)*10;
+  if(n<1000) return Math.round(n);
+  return Math.round(n/1000);
 };
-const formatTokTenths=(tenths,raw)=>{
+const formatTokCents=(cents,raw,done)=>{
+  if(done) return tok(raw);
   const n=Number(raw)||0;
-  const int=Math.floor(tenths/10);
-  const frac=tenths%10;
-  if(n<1000) return `${int}.${frac}`;
-  return `${int.toLocaleString('en-US')}.${frac}K`;
+  const int=Math.floor(cents/100);
+  const frac=String(cents%100).padStart(2,'0');
+  const unit=n<1000?'':'K';
+  return `${int.toLocaleString('en-US')}.${frac}${unit}`;
 };
-const hourBoxes=(tenths,width)=>{
-  const int=Math.floor(tenths/10);
-  const frac=tenths%10;
+const hourBoxes=(cents,width,done)=>{
+  const int=Math.floor(cents/100);
+  const frac=cents%100;
   const digits=String(int).padStart(width,'0');
-  return `${digits.split('').map(d=>`<b>${d}</b>`).join('')}<span class="dec" aria-hidden="true">.</span><b class="frac">${frac}</b>`;
+  const decs=done?String(Math.floor(frac/10)):String(frac).padStart(2,'0');
+  const fracHtml=[...decs].map((d,i)=>`<b class="${i?'cent':'frac'}">${d}</b>`).join('');
+  return `${[...digits].map(d=>`<b>${d}</b>`).join('')}<span class="dec" aria-hidden="true">.</span>${fracHtml}`;
 };
-const paintHours=(el,tenths,width)=>{
-  const int=Math.floor(tenths/10);
-  const frac=tenths%10;
-  const digits=String(int).padStart(width,'0');
-  [...el.querySelectorAll('b:not(.frac)')].forEach((b,i)=>{ b.textContent=digits[i]||'0'; });
-  const f=el.querySelector('.frac');
-  if(f) f.textContent=String(frac);
-};
-const paintTok=(el,tenths,raw)=>{
-  const text=formatTokTenths(tenths,raw);
+const odoDigits=(n,w)=>String(Math.max(0,Math.round(n))).padStart(w,'0').split('').map(d=>`<b>${d}</b>`).join('');
+const paintHours=(el,cents,width,done)=>{ el.innerHTML=hourBoxes(cents,width,done); };
+const paintTok=(el,cents,raw,done)=>{
+  const text=formatTokCents(cents,raw,done);
   const box=el.querySelector('b');
   (box||el).textContent=text;
+};
+const paintProj=(el,n,width)=>{
+  const digits=String(Math.max(0,Math.round(n))).padStart(width,'0');
+  const boxes=el.querySelectorAll('b');
+  if(boxes.length===width){ [...boxes].forEach((b,i)=>{ b.textContent=digits[i]||'0'; }); }
+  else el.innerHTML=odoDigits(n,width);
 };
 const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
 function bootTicker(){
   const hourEl=document.getElementById('hours-odo');
   const tokEl=document.getElementById('tokens-odo');
-  if(!hourEl&&!tokEl) return;
+  const projEl=document.getElementById('projects-odo');
+  if(!hourEl&&!tokEl&&!projEl) return;
   const hourWidth=+(hourEl&&hourEl.dataset.width)||4;
-  const hourTo=hourEl?Math.max(0,Math.round((+hourEl.dataset.to||0)*10)):0;
+  const hourTo=hourEl?Math.max(0,Math.round((+hourEl.dataset.to||0)*100)):0;
   const tokRaw=tokEl?(+tokEl.dataset.to||0):0;
-  const tokTo=tokEl?tokTenths(tokRaw):0;
+  const tokTo=tokEl?tokK(tokRaw)*100:0;
+  const projWidth=+(projEl&&projEl.dataset.width)||3;
+  const projTo=projEl?Math.max(0,Math.round(+projEl.dataset.to||0)):0;
   const finish=()=>{
-    if(hourEl) paintHours(hourEl,hourTo,hourWidth);
-    if(tokEl) paintTok(tokEl,tokTo,tokRaw);
+    if(hourEl) paintHours(hourEl,hourTo,hourWidth,true);
+    if(tokEl) paintTok(tokEl,tokTo,tokRaw,true);
+    if(projEl) paintProj(projEl,projTo,projWidth);
   };
   if(motion.matches){ finish(); return; }
-  let hourCur=Math.max(0,hourTo-COUNT_UP_STEPS);
-  let tokCur=Math.max(0,tokTo-COUNT_UP_STEPS);
-  if(hourEl) paintHours(hourEl,hourCur,hourWidth);
-  if(tokEl) paintTok(tokEl,tokCur,tokRaw);
-  let hoursTimer,tokensTimer;
+  let hourCur=Math.max(0,hourTo-COUNT_UP_CENTS);
+  let tokCur=Math.max(0,tokTo-COUNT_UP_CENTS);
+  let projCur=Math.max(0,projTo-PROJ_COUNT_UP);
+  if(hourEl) paintHours(hourEl,hourCur,hourWidth,false);
+  if(tokEl) paintTok(tokEl,tokCur,tokRaw,false);
+  if(projEl) paintProj(projEl,projCur,projWidth);
+  let hoursTimer,tokensTimer,projTimer;
   const stop=()=>{
     clearInterval(hoursTimer);
     clearInterval(tokensTimer);
+    clearInterval(projTimer);
     finish();
   };
   if(typeof motion.addEventListener==='function'){
@@ -214,18 +228,28 @@ function bootTicker(){
     hoursTimer=setInterval(()=>{
       if(motion.matches){ stop(); return; }
       hourCur+=1;
-      paintHours(hourEl,hourCur,hourWidth);
-      if(hourCur>=hourTo) clearInterval(hoursTimer);
-    },1500);
-  }
+      const done=hourCur>=hourTo;
+      paintHours(hourEl,hourCur,hourWidth,done);
+      if(done) clearInterval(hoursTimer);
+    },HOURS_TICK_MS);
+  }else if(hourEl) paintHours(hourEl,hourTo,hourWidth,true);
   if(tokEl&&tokCur<tokTo){
     tokensTimer=setInterval(()=>{
       if(motion.matches){ stop(); return; }
       tokCur+=1;
-      paintTok(tokEl,tokCur,tokRaw);
-      if(tokCur>=tokTo) clearInterval(tokensTimer);
-    },400);
-  }
+      const done=tokCur>=tokTo;
+      paintTok(tokEl,tokCur,tokRaw,done);
+      if(done) clearInterval(tokensTimer);
+    },TOK_TICK_MS);
+  }else if(tokEl) paintTok(tokEl,tokTo,tokRaw,true);
+  if(projEl&&projCur<projTo){
+    projTimer=setInterval(()=>{
+      if(motion.matches){ stop(); return; }
+      projCur+=1;
+      paintProj(projEl,projCur,projWidth);
+      if(projCur>=projTo) clearInterval(projTimer);
+    },PROJ_TICK_MS);
+  }else if(projEl) paintProj(projEl,projTo,projWidth);
 }
 function stat(kind,v){
   if(v==null) return '<td class="n">—</td>';
@@ -236,7 +260,6 @@ function stat(kind,v){
 const fmtMonth=m=>{const [y,mo]=String(m||'').split('-');const d=new Date(+y,+mo-1,1);return isNaN(d)?esc(m):d.toLocaleString('en-US',{month:'short',year:'numeric'})};
 const sum=(rows,k)=>rows.some(r=>r[k]!=null)?rows.reduce((a,r)=>a+(Number(r[k])||0),0):null;
 const thisMonth=new Date().toISOString().slice(0,7);
-const odo=(n,w)=>`<span class="odo">${String(Math.max(0,Math.round(n))).padStart(w,'0').split('').map(d=>`<b>${d}</b>`).join('')}</span>`;
 const MIN_KEY='workshop-minimized';
 function readMin(){
   try{
@@ -304,13 +327,16 @@ function render(list){
   const tools=[...new Set(all.filter(e=>e.tool!=='Ric').map(e=>e.tool))];
   const hourToTenths=Math.max(0,Math.round(H*10));
   const hourTarget=(hourToTenths/10).toFixed(1);
-  const tokToTenths=tokTenths(T);
+  const hourToCenti=hourToTenths*10;
+  const tokToCenti=tokK(T)*100;
+  const projTo=list.length;
   const reduced=motion.matches;
-  const hourStart=reduced?hourToTenths:Math.max(0,hourToTenths-COUNT_UP_STEPS);
-  const tokStart=reduced?tokToTenths:Math.max(0,tokToTenths-COUNT_UP_STEPS);
+  const hourStart=reduced?hourToCenti:Math.max(0,hourToCenti-COUNT_UP_CENTS);
+  const tokStart=reduced?tokToCenti:Math.max(0,tokToCenti-COUNT_UP_CENTS);
+  const projStart=reduced?projTo:Math.max(0,projTo-PROJ_COUNT_UP);
   const hourWidth=Math.max(4,String(Math.floor(hourToTenths/10)).length);
   document.getElementById('counters').innerHTML=
-    `<div class="ctr">Projects<br>${odo(list.length,3)}</div><div class="ctr">Hours logged<br><span class="odo" id="hours-odo" data-to="${hourTarget}" data-width="${hourWidth}" aria-label="${hourTarget} hours">${hourBoxes(hourStart,hourWidth)}</span></div><div class="ctr">Tokens burned*<br><span class="odo" id="tokens-odo" data-to="${T}" aria-label="${esc(tok(T))} (best-guess estimate from available tool logs)"><b>${esc(formatTokTenths(tokStart,T))}</b></span><span class="tokstar" aria-hidden="true">*</span></div>`;
+    `<div class="ctr">Projects<br><span class="odo" id="projects-odo" data-to="${projTo}" data-width="3" aria-label="${projTo} projects">${odoDigits(projStart,3)}</span></div><div class="ctr">Hours logged<br><span class="odo" id="hours-odo" data-to="${hourTarget}" data-width="${hourWidth}" aria-label="${hourTarget} hours">${hourBoxes(hourStart,hourWidth,reduced)}</span></div><div class="ctr">Tokens burned*<br><span class="odo" id="tokens-odo" data-to="${T}" aria-label="${esc(tok(T))} (best-guess estimate from available tool logs)"><b>${esc(formatTokCents(tokStart,T,reduced))}</b></span><span class="tokstar" aria-hidden="true">*</span></div>`;
   document.getElementById('tools-line').textContent=`AI coding partners so far: ${tools.join(' · ')}`;
   document.getElementById('shelves').innerHTML=SHELVES.map(s=>{
     const items=list.filter(p=>p.status===s.key).sort(byUpd);
