@@ -347,5 +347,33 @@
     "started": "2026-11",
     "updated": "2026-11",
     "note": null
+  },
+  {
+    "id": "tv-arcade",
+    "title": "TV Arcade",
+    "status": "deployed",
+    "kind": "game",
+    "tagline": "Classroom games on the living-room TV, played with the remote.",
+    "about": "A full-screen Android TV app for the Classroom Code arcade. Pick a game with the remote — Make a Ten, Fraction Pizza, Clock Quest and more — and the Back button leaves a game or closes the app.",
+    "use_case": "For playing classroom games on the TV with a remote, no browser needed.",
+    "stack": [
+      "Android",
+      "Java"
+    ],
+    "effort": [
+      {
+        "tool": "Grok",
+        "did": "code",
+        "hours": 2.0,
+        "tokens": null,
+        "basis": "estimate"
+      }
+    ],
+    "color": "teal",
+    "image": "img/tv-arcade.jpg",
+    "links": [],
+    "started": "2026-11",
+    "updated": "2026-12",
+    "note": null
   }
 ]
