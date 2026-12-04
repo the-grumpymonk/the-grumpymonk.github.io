@@ -168,11 +168,11 @@
   {
     "id": "primordial",
     "title": "Stonefang Arena",
-    "status": "in-progress",
+    "status": "deployed",
     "kind": "game",
     "tagline": "A prehistoric deck-builder: dinos vs. cave folk vs. time travelers.",
-    "about": "Pick Thunderclaw, Emberkin or Chrononauts and build a deck to beat an AI rival before the meteor lands. The card art is being redone in a bright inked graphic-novel style. The picture is a gameplay mockup.",
-    "use_case": "A quick 5-7 minute card battle against the computer, right in the browser.",
+    "about": "Pick Thunderclaw, Emberkin or Chrononauts and build a deck to beat an AI rival, or pass-and-play on one device, before the meteor shower lands. Card art is a bright inked graphic-novel style.",
+    "use_case": "A quick 5-7 minute card battle against the computer, or a friend, in the browser.",
     "stack": [
       "HTML",
       "CSS",
@@ -199,14 +199,30 @@
         "hours": 10.0,
         "tokens": null,
         "basis": "estimate"
+      },
+      {
+        "tool": "Grok",
+        "did": "code",
+        "hours": 0.4,
+        "tokens": null,
+        "basis": "tracked"
       }
     ],
     "color": "orange",
     "image": "img/primordial.jpg",
-    "links": [],
+    "links": [
+      {
+        "label": "Play",
+        "url": "https://the-grumpymonk.github.io/stonefang-arena/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/the-grumpymonk/stonefang-arena"
+      }
+    ],
     "started": "2026-05",
-    "updated": "2026-11",
-    "note": "Playable prototype still in the works. New card art is landing a batch at a time."
+    "updated": "2026-12",
+    "note": "Playable prototype. Playtesters welcome."
   },
   {
     "id": "arch-breaker",
