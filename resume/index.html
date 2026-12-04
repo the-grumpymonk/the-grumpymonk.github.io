@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ric Seaver — RicOS 2000 Resume</title>
+<meta name="description" content="Ric Seaver: outside sales rep moving into industrial networking and OT security sales.">
+<style>
+:root{
+  --face:#c0c0c0; --hi:#ffffff; --lo:#808080; --dk:#000000;
+  --title1:#0a246a; --title2:#a6caf0; --ink:#111; --desk1:#1b0a4a; --desk2:#0b6e8a;
+  --pink:#ff2db4; --orange:#ff9a00; --blue:#00a6ff; --lime:#7dff3a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:"Tahoma","Verdana","Segoe UI",system-ui,sans-serif; font-size:15px; color:var(--ink);
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255,45,180,.35), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(0,166,255,.35), transparent 45%),
+    linear-gradient(160deg,var(--desk1),var(--desk2));
+  background-attachment:fixed; overflow:hidden;
+}
+/* starfield */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background-image:radial-gradient(1px 1px at 10% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 70%,#fff,transparent),
+  radial-gradient(1.5px 1.5px at 55% 35%,#fff,transparent),radial-gradient(1px 1px at 75% 15%,#fff,transparent),
+  radial-gradient(1px 1px at 90% 55%,#fff,transparent),radial-gradient(1.5px 1.5px at 45% 90%,#fff,transparent),
+  radial-gradient(1px 1px at 65% 60%,#fff,transparent),radial-gradient(1px 1px at 15% 85%,#fff,transparent);
+  opacity:.7}
+a{color:#0b3bd1}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px dashed var(--lime);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;z-index:999;background:#fff;padding:8px 12px;border:2px solid #000}
+.skip:focus{top:8px}
+
+/* WordArt */
+.wordart{font-family:"Impact","Arial Black","Haettenschweiler",sans-serif;font-style:italic;letter-spacing:1px;
+  background:linear-gradient(90deg,var(--pink),var(--orange) 50%,var(--blue));-webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-stroke:1px #3a0066;filter:drop-shadow(3px 3px 0 #3a0066);margin:0}
+.wordart.big{font-size:clamp(34px,6vw,64px);transform:perspective(400px) rotateX(12deg) skewX(-6deg);display:inline-block}
+.wordart.mid{font-size:26px}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){.wordart{color:var(--pink)}}
+
+/* Desktop */
+#desktop{position:fixed;inset:0 0 44px 0;overflow:hidden}
+.hero{position:absolute;right:28px;top:18px;text-align:right;color:#fff;max-width:560px;pointer-events:none}
+.hero p{margin:6px 0 0;font-size:15px;text-shadow:1px 1px 0 #000}
+.icons{position:absolute;left:14px;top:14px;display:grid;grid-template-rows:repeat(5,92px);grid-auto-flow:column;grid-auto-columns:96px;gap:6px}
+.icon{all:unset;cursor:pointer;width:96px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;text-align:center;font-size:13px;padding:4px;border:1px dotted transparent}
+.icon:hover .lbl,.icon:focus-visible .lbl{background:#0a246a}
+.icon:focus-visible{border-color:#fff;outline:none}
+.icon .pic{width:46px;height:46px;display:grid;place-items:center;font-size:30px;background:linear-gradient(145deg,#ffffff,#9fc7ff);border:2px solid #000;box-shadow:3px 3px 0 rgba(0,0,0,.5);image-rendering:pixelated}
+.icon .lbl{padding:1px 4px;text-shadow:1px 1px 0 #000;line-height:1.2}
+
+/* Windows */
+.win{position:absolute;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);
+  box-shadow:inset -1px -1px 0 var(--lo),inset 1px 1px 0 #dfdfdf,6px 6px 0 rgba(0,0,0,.35);
+  width:min(560px,92vw);max-height:calc(100% - 30px);display:flex;flex-direction:column}
+.win[hidden]{display:none}
+.titlebar{display:flex;align-items:center;gap:6px;padding:3px 4px 3px 6px;color:#fff;font-weight:bold;
+  background:linear-gradient(90deg,var(--title1),#3a6ea5 60%,var(--title2));cursor:move;user-select:none;touch-action:none}
+.win:not(.active) .titlebar{background:linear-gradient(90deg,#7b7b7b,#b5b5b5)}
+.titlebar h2{font-size:14px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbtn{all:unset;width:20px;height:18px;display:grid;place-items:center;background:var(--face);color:#000;font:bold 12px/1 Tahoma,sans-serif;cursor:pointer;
+  border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi)}
+.tbtn:active{border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
+.tbtn:focus-visible{outline:2px dashed #ffef00;outline-offset:1px}
+.menubar{display:flex;gap:14px;padding:2px 8px;font-size:13px;border-bottom:1px solid var(--lo)}
+.menubar span::first-letter{text-decoration:underline}
+.body{background:#fff;margin:4px;padding:14px 16px;overflow:auto;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);line-height:1.5}
+.body h3{margin:14px 0 4px;font-size:16px;color:#3a0066}
+.body h3:first-child{margin-top:0}
+.body ul{margin:4px 0 8px;padding-left:20px}
+.body li{margin:3px 0}
+.meta{color:#444;font-size:13px}
+.status{display:flex;gap:4px;padding:0 4px 4px;font-size:12px}
+.status span{flex:1;padding:1px 6px;border:1px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+
+/* Results */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 10px}
+.stat{background:#000;color:var(--lime);font-family:"Courier New",monospace;padding:10px;border:2px inset #555}
+.stat b{display:block;font-size:30px;line-height:1.1;color:#fff;text-shadow:0 0 6px var(--lime)}
+.stat small{display:block;color:#c8ffb0;font-size:12.5px;margin-top:4px;line-height:1.35}
+.bar{margin:8px 0 12px}
+.bar .lab{display:flex;justify-content:space-between;font-size:13.5px;gap:8px}
+.bar .track{height:18px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);background:#fff;position:relative;overflow:hidden}
+.bar .fill{height:100%;background:repeating-linear-gradient(90deg,#0a246a 0 10px,#fff 10px 12px);width:0;transition:width 1s steps(12)}
+.bar .min{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--pink)}
+.legend{font-size:12.5px;color:#444}
+.legend i{display:inline-block;width:10px;height:10px;background:var(--pink);margin-right:4px;vertical-align:middle}
+
+/* Experience tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:2px;margin:0 0 -2px;padding:0}
+.tab{all:unset;cursor:pointer;padding:4px 10px;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) transparent var(--hi);font-size:13px;position:relative}
+.tab[aria-selected="true"]{background:#fff;top:1px;font-weight:bold;z-index:1}
+.tab:focus-visible{outline:2px dashed #3a0066}
+.tabpanel{border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);background:#fff;padding:10px 12px}
+.tabpanel[hidden]{display:none}
+
+.story{padding-left:0!important;list-style:none;border-left:4px solid var(--pink);margin-left:6px!important}
+.story li{position:relative;padding:4px 0 6px 16px}
+.story li::before{content:"";position:absolute;left:-10px;top:10px;width:12px;height:12px;background:var(--orange);border:2px solid #3a0066}
+/* Awards */
+.trophies{list-style:none;padding:0!important;display:grid;gap:8px}
+.trophies li{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(90deg,#fff7cc,#fff);border:1px solid #d6b800;padding:8px}
+.trophies .t{font-size:24px;line-height:1}
+
+/* Workshop */
+.btn{display:inline-block;padding:6px 14px;background:var(--face);color:#000;text-decoration:none;font-weight:bold;
+  border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px 0 var(--lo);margin:4px 6px 4px 0}
+.btn:active{border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
+.marquee{overflow:hidden;white-space:nowrap;background:#000;color:#ffef00;font-family:"Courier New",monospace;padding:3px 0;margin:8px 0}
+.marquee span{display:inline-block;padding-left:100%;animation:mq 16s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+
+/* Taskbar */
+#taskbar{position:fixed;left:0;right:0;bottom:0;height:44px;background:var(--face);border-top:2px solid var(--hi);display:flex;align-items:center;gap:6px;padding:4px;z-index:500}
+#startbtn{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;height:32px;padding:0 10px;font-weight:bold;
+  border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);background:var(--face)}
+#startbtn[aria-expanded="true"]{border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
+#startbtn:focus-visible{outline:2px dashed #3a0066}
+.flag{width:20px;height:18px;background:conic-gradient(var(--pink) 0 25%,var(--orange) 0 50%,var(--blue) 0 75%,var(--lime) 0);transform:skewX(-8deg)}
+#tasks{flex:1;display:flex;gap:4px;overflow-x:auto;min-width:0}
+.task{all:unset;cursor:pointer;height:30px;padding:0 10px;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;
+  border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi)}
+.task.on{border-color:var(--dk) var(--hi) var(--hi) var(--dk);background:#e6e6e6;font-weight:bold}
+.task:focus-visible{outline:2px dashed #3a0066}
+#tray{padding:0 10px;height:30px;display:flex;align-items:center;gap:8px;font-size:13px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+#startmenu{position:fixed;left:4px;bottom:46px;width:250px;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);display:flex;z-index:600;box-shadow:4px 4px 0 rgba(0,0,0,.4)}
+#startmenu[hidden]{display:none}
+#startmenu .side{width:30px;background:linear-gradient(0deg,var(--title1),var(--pink));color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);font:bold italic 18px Impact,"Arial Black",sans-serif;padding:8px 4px;letter-spacing:1px}
+#startmenu ul{list-style:none;margin:0;padding:4px 0;flex:1}
+#startmenu li>*{display:flex;gap:10px;align-items:center;width:100%;padding:7px 12px;font-size:14px;color:#000;text-decoration:none;background:none;border:0;text-align:left;cursor:pointer;font-family:inherit}
+#startmenu li>*:hover,#startmenu li>*:focus{background:var(--title1);color:#fff;outline:none}
+#startmenu hr{border:0;border-top:1px solid var(--lo);border-bottom:1px solid var(--hi);margin:3px 6px}
+
+/* Phone layout */
+@media (max-width:720px){
+  body{overflow:auto}
+  #desktop{position:relative;inset:auto;min-height:calc(100vh - 44px);padding-bottom:60px}
+  .hero{position:relative;right:auto;top:auto;text-align:center;padding:18px 12px 6px;margin:0 auto}
+  .icons{position:relative;left:auto;top:auto;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:none;grid-auto-flow:row;grid-auto-columns:auto;gap:6px;padding:8px}
+  .icon{width:auto}
+  .win{position:fixed!important;left:6px!important;right:6px!important;top:8px!important;bottom:52px!important;width:auto;max-height:none;z-index:400}
+  .titlebar{cursor:default}
+  .tbtn.min{display:none}
+  .task{max-width:110px}
+  #tray .clock{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .marquee span{animation:none;padding-left:0}
+  .bar .fill{transition:none}
+  .wordart.big{transform:none}
+}
+/* No-JS: everything stacked */
+.nojs .win{position:static;margin:12px auto;display:flex!important}
+.nojs body{overflow:auto}
+</style>
+</head>
+<body>
+<a class="skip" href="#win-about">Skip to About me</a>
+<div id="desktop">
+  <div class="hero" aria-hidden="false">
+    <h1 class="wordart big">Ric Seaver</h1>
+    <p><b>Outside sales rep moving into industrial networking &amp; OT security sales.</b><br>Click an icon, or hit <b>Start</b>.</p>
+  </div>
+
+  <nav class="icons" aria-label="Desktop icons">
+    <button class="icon" data-open="about"><span class="pic" aria-hidden="true">🙂</span><span class="lbl">About me</span></button>
+    <button class="icon" data-open="story"><span class="pic" aria-hidden="true">🚀</span><span class="lbl">My story</span></button>
+    <button class="icon" data-open="results"><span class="pic" aria-hidden="true">📈</span><span class="lbl">Results.xls</span></button>
+    <button class="icon" data-open="experience"><span class="pic" aria-hidden="true">💼</span><span class="lbl">Experience</span></button>
+    <button class="icon" data-open="awards"><span class="pic" aria-hidden="true">🏆</span><span class="lbl">Trophy Case</span></button>
+    <button class="icon" data-open="training"><span class="pic" aria-hidden="true">📚</span><span class="lbl">Training</span></button>
+    <button class="icon" data-open="workshop"><span class="pic" aria-hidden="true">🛠️</span><span class="lbl">The Workshop</span></button>
+    <a class="icon" href="https://the-grumpymonk.github.io/plant-floor-detective/" target="_blank" rel="noopener"><span class="pic" aria-hidden="true">🕵️</span><span class="lbl">Plant Floor Detective</span></a>
+    <a class="icon" href="./Ric-Seaver-Resume.pdf"><span class="pic" aria-hidden="true">📄</span><span class="lbl">Plain resume (PDF)</span></a>
+    <a class="icon" href="https://www.linkedin.com/in/richard-seaver" target="_blank" rel="noopener"><span class="pic" aria-hidden="true">🔗</span><span class="lbl">Connect on LinkedIn</span></a>
+  </nav>
+
+  <!-- ABOUT -->
+  <section class="win" id="win-about" data-id="about" data-title="About me" aria-labelledby="t-about" style="left:230px;top:130px">
+    <div class="titlebar"><span aria-hidden="true">🙂</span><h2 id="t-about">About_me.txt — Notepad</h2>
+      <button class="tbtn min" aria-label="Minimize About me">_</button><button class="tbtn close" aria-label="Close About me">×</button></div>
+    <div class="menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>Format</span><span>Help</span></div>
+    <div class="body">
+      <h3>Hi, I'm Ric.</h3>
+      <p>I sell face to face for a living. Right now that's outside sales for Spectrum in the Wichita area, knocking doors and talking with people who didn't plan on meeting a salesperson that day. In fiscal October 2026 I signed <b>18 new internet customers against a monthly minimum of 10</b>.</p>
+      <p>Before that I ran a Sprint store sales team, sold Subarus, and spent 17 years working with students with autism. That last one taught me patience, how to read a room, and how to stay calm when things get loud.</p>
+      <p>Now I'm moving into <b>industrial networking and OT security sales</b>. Factories, utilities and plants are putting machines online that were never built for it. I'm not an engineer and I don't pretend to be. My job is to earn trust, find out what a site actually needs, bring in the right engineer, and follow through.</p>
+      <p>Based in Goddard, KS. Open to field and inside sales roles.</p>
+      <p><button class="btn" data-open="results">See my numbers →</button></p>
+    </div>
+    <div class="status" aria-hidden="true"><span>Ln 1, Col 1</span><span>Goddard, KS</span></div>
+  </section>
+
+  <!-- STORY -->
+  <section class="win" id="win-story" data-id="story" data-title="My story" aria-labelledby="t-story" style="left:260px;top:60px" hidden>
+    <div class="titlebar"><span aria-hidden="true">🚀</span><h2 id="t-story">My_story.doc — WordPad</h2>
+      <button class="tbtn min" aria-label="Minimize My story">_</button><button class="tbtn close" aria-label="Close My story">×</button></div>
+    <div class="body">
+      <p class="wordart mid">From the classroom to the doorstep</p>
+      <ol class="story">
+        <li><b>2007–2025 · Public schools.</b> 17 years with students with autism in Santa Ana. Named the district's 2019 Classified School Employee of the Year.</li>
+        <li><b>2018 on · Youth mentoring and community work.</b> Started Knights of Agon, a volunteer youth program (on hold while it finds a new location), and ran resident events and check-ins for Apartment Life (2022–2025).</li>
+        <li><b>2025 · The big jump.</b> Went into door-to-door telecom sales with Spectrum. It's a tough switch, and it's easy to lose sight of why you're doing it.</li>
+        <li><b>July 2025 · Top seller on my team in my first month.</b> Then the highest-earning rep on that team four straight months, September–December 2025. By my count, my commission runs about 2–3x the team average.</li>
+        <li><b>2025 · Building the team.</b> Helped get a new sales team started, growing it from 3 reps to 12 before I relocated.</li>
+        <li><b>Fiscal September 2025 · "Rookies on the Rise."</b> 18 qualifying new-customer sales in fiscal September 2025. Then the "17–24 Club" and "Top Mobile Seller" in November 2025.</li>
+        <li><b>2026 · Wichita.</b> 18 new internet customers in fiscal October 2026 vs a minimum of 10 (180%). #1 of 4 on my team in November 2026.</li>
+        <li><b>Next · Industrial networking and OT security sales.</b> Same approach: earn trust, find out what people actually need, and follow through.</li>
+      </ol>
+      <p>I don't think you have to pick between doing work that matters and hitting your numbers.</p>
+    </div>
+    <div class="status" aria-hidden="true"><span>Page 1 of 1</span><span>Still being written</span></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="win" id="win-results" data-id="results" data-title="Results.xls" aria-labelledby="t-results" style="left:700px;top:150px" hidden>
+    <div class="titlebar"><span aria-hidden="true">📈</span><h2 id="t-results">Results.xls — the numbers</h2>
+      <button class="tbtn min" aria-label="Minimize Results">_</button><button class="tbtn close" aria-label="Close Results">×</button></div>
+    <div class="body">
+      <div class="stats">
+        <div class="stat"><b>180%</b><small>of my monthly new-customer minimum. 18 new internet customers vs a minimum of 10. Fiscal October 2026.</small></div>
+        <div class="stat"><b>#1 of 4</b><small>on my team, November 2026. 17 new internet customers vs a goal of 15.</small></div>
+        <div class="stat"><b>22</b><small>mobile lines in November 2026 vs a goal of 4.</small></div>
+      </div>
+      <h3>Spectrum West Region, 2025</h3>
+      <ul>
+        <li>Highest-earning rep on my team <b>four straight months</b>, September–December 2025.</li>
+        <li>Commission about <b>2–3x</b> the team average, by my count.</li>
+        <li>Helped build a new team from <b>3 to 12 reps</b>.</li>
+      </ul>
+      <h3>Spectrum Wichita, against the bar</h3>
+      <div class="bar" data-val="18" data-max="20" data-min="10"><div class="lab"><span>New internet customers, Oct 2026</span><b>18</b></div><div class="track"><div class="fill"></div><div class="min"></div></div></div>
+      <div class="bar" data-val="17" data-max="20" data-min="15"><div class="lab"><span>New internet customers, Nov 2026</span><b>17</b></div><div class="track"><div class="fill"></div><div class="min"></div></div></div>
+      <div class="bar" data-val="22" data-max="24" data-min="4"><div class="lab"><span>Mobile lines, Nov 2026</span><b>22</b></div><div class="track"><div class="fill"></div><div class="min"></div></div></div>
+      <p class="legend"><i></i>pink line = monthly minimum (Oct) or team goal (Nov)</p>
+      <h3>A normal day (November 2026 averages)</h3>
+      <p>About <b>48</b> doors knocked, <b>11</b> conversations and <b>5</b> sales presentations a day.</p>
+      <h3>Sprint, 2003–2007</h3>
+      <ul>
+        <li>Team of 6–10 to the <b>top 10%</b> in the region for add-on sales.</li>
+        <li>Beat add-on sales targets by <b>about 30%</b>.</li>
+        <li>Accessory attachment up by <b>as much as 40%</b>.</li>
+        <li><b>100%</b> accuracy on cash audits for 3 years.</li>
+      </ul>
+    </div>
+    <div class="status" aria-hidden="true"><span>Ready</span><span>Sheet1</span></div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="win" id="win-experience" data-id="experience" data-title="Experience" aria-labelledby="t-exp" style="left:200px;top:90px" hidden>
+    <div class="titlebar"><span aria-hidden="true">💼</span><h2 id="t-exp">Experience — Properties</h2>
+      <button class="tbtn min" aria-label="Minimize Experience">_</button><button class="tbtn close" aria-label="Close Experience">×</button></div>
+    <div class="body">
+      <div class="tabs" role="tablist" aria-label="Jobs">
+        <button class="tab" role="tab" id="tab-spec" aria-controls="p-spec" aria-selected="true">Spectrum</button>
+        <button class="tab" role="tab" id="tab-sprint" aria-controls="p-sprint" aria-selected="false" tabindex="-1">Sprint</button>
+        <button class="tab" role="tab" id="tab-subaru" aria-controls="p-subaru" aria-selected="false" tabindex="-1">Subaru</button>
+        <button class="tab" role="tab" id="tab-people" aria-controls="p-people" aria-selected="false" tabindex="-1">People jobs</button>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p-spec" aria-labelledby="tab-spec" tabindex="0">
+        <h3>Residential Connectivity Specialist (Outside Sales)</h3>
+        <p class="meta">Spectrum (Charter Communications) · 2025 – present<br>West Region, City of Industry, CA (2025–2026) · Wichita, KS (2026–present)</p>
+        <ul>
+          <li>Sell Spectrum internet, mobile, TV and home phone service door to door across an assigned territory.</li>
+          <li>Fiscal October 2026: 18 new internet customers vs a monthly minimum of 10, plus 10 mobile lines.</li>
+          <li>November 2026: #1 of 4 on my team, with 17 new internet customers vs a goal of 15 and 22 mobile lines vs a goal of 4.</li>
+          <li>West Region: helped build a new sales team from 3 to 12 reps; highest-earning rep on the team September–December 2025.</li>
+          <li>Find and work my own leads every day.</li>
+        </ul>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p-sprint" aria-labelledby="tab-sprint" tabindex="0" hidden>
+        <h3>Sales Manager</h3>
+        <p class="meta">Sprint · Fountain Valley, CA · 2003 – 2007</p>
+        <ul>
+          <li>Led a team of 6–10 sales associates to the top 10% in the region for add-on sales.</li>
+          <li>Beat add-on sales targets by about 30% by selling on long-term value, not one-time deals.</li>
+          <li>Raised accessory attachment rates by up to 40%.</li>
+          <li>Won a national Sprint contest for new customer acquisition (grand prize) and a top prize in a new smartphone launch contest.</li>
+          <li>100% accuracy on internal cash audits for 3 years.</li>
+        </ul>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p-subaru" aria-labelledby="tab-subaru" tabindex="0" hidden>
+        <h3>Sales and Product Specialist</h3>
+        <p class="meta">Rancho Grande Subaru · San Luis Obispo, CA · 2000 – 2003</p>
+        <ul>
+          <li>Consistently one of the top three Subaru salespeople company-wide.</li>
+          <li>Sold on product knowledge after Subaru's WRX launch training.</li>
+        </ul>
+        <p class="meta">Before that: shift and team leadership at McDonald's, Radio Shack and JMC Electronics (1996–2000).</p>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p-people" aria-labelledby="tab-people" tabindex="0" hidden>
+        <h3>Community Coordinator (part-time)</h3>
+        <p class="meta">Apartment Life · Fountain Valley, CA · 2022 – 2025</p>
+        <ul>
+          <li>Raised a 120-unit property's Google rating from 2.9 to 4.0 stars with regular check-ins and follow-up.</li>
+          <li>Planned and ran 36+ resident events a year.</li>
+        </ul>
+        <h3>Autism Paraprofessional</h3>
+        <p class="meta">Santa Ana Unified School District · Santa Ana, CA · 2007 – 2025</p>
+        <ul>
+          <li>17 years staying calm and solving problems in high-pressure moments, and tracking student progress against goals.</li>
+          <li>2019 Classified School Employee of the Year for the whole district.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="status" aria-hidden="true"><span>4 jobs</span><span>Use ← → to switch tabs</span></div>
+  </section>
+
+  <!-- AWARDS -->
+  <section class="win" id="win-awards" data-id="awards" data-title="Trophy Case" aria-labelledby="t-awards" style="left:620px;top:70px" hidden>
+    <div class="titlebar"><span aria-hidden="true">🏆</span><h2 id="t-awards">Trophy Case</h2>
+      <button class="tbtn min" aria-label="Minimize Trophy Case">_</button><button class="tbtn close" aria-label="Close Trophy Case">×</button></div>
+    <div class="body">
+      <ul class="trophies">
+        <li><span class="t" aria-hidden="true">🏆</span><div><b>Rookies on the Rise</b> — Spectrum, West Region<br><span class="meta">18 qualifying new-customer sales, fiscal September 2025</span></div></li>
+        <li><span class="t" aria-hidden="true">🥇</span><div><b>17–24 Club</b> — Spectrum, West Region<br><span class="meta">17 qualifying new-customer sales, fiscal November 2025</span></div></li>
+        <li><span class="t" aria-hidden="true">📱</span><div><b>Top Mobile Seller</b> — Spectrum, West Region<br><span class="meta">11 qualifying mobile lines, fiscal November 2025</span></div></li>
+        <li><span class="t" aria-hidden="true">⭐</span><div><b>Classified School Employee of the Year, 2019</b> — Santa Ana Unified School District<br><span class="meta">Also recognized by the U.S. House of Representatives and the Orange County Board of Supervisors</span></div></li>
+        <li><span class="t" aria-hidden="true">🎉</span><div><b>National sales contest, grand prize</b> — Sprint<br><span class="meta">New customer acquisition. Plus a top prize in a new smartphone launch contest.</span></div></li>
+      </ul>
+    </div>
+    <div class="status" aria-hidden="true"><span>5 objects</span><span>Shelf space available</span></div>
+  </section>
+
+  <!-- TRAINING -->
+  <section class="win" id="win-training" data-id="training" data-title="Training" aria-labelledby="t-training" style="left:300px;top:240px" hidden>
+    <div class="titlebar"><span aria-hidden="true">📚</span><h2 id="t-training">Training &amp; Certifications</h2>
+      <button class="tbtn min" aria-label="Minimize Training">_</button><button class="tbtn close" aria-label="Close Training">×</button></div>
+    <div class="body">
+      <h3>Done</h3>
+      <ul>
+        <li>Sprint/Nextel Sales and Management Training (40 hours), Overland Park, KS</li>
+        <li>Subaru Product Specialist Training, WRX launch (16 hours), Oakland, CA</li>
+        <li>Radio Shack Management Training Program (4 months: P&amp;L, inventory, team leadership), Ventura, CA</li>
+      </ul>
+      <h3>Installing…</h3>
+      <p class="meta">Entry-level cybersecurity and networking courses. List coming soon.</p>
+    </div>
+    <div class="status" aria-hidden="true"><span>3 items</span><span>More on the way</span></div>
+  </section>
+
+  <!-- WORKSHOP -->
+  <section class="win" id="win-workshop" data-id="workshop" data-title="The Workshop" aria-labelledby="t-workshop" style="left:420px;top:130px" hidden>
+    <div class="titlebar"><span aria-hidden="true">🛠️</span><h2 id="t-workshop">The Workshop — Internet Explorer</h2>
+      <button class="tbtn min" aria-label="Minimize The Workshop">_</button><button class="tbtn close" aria-label="Close The Workshop">×</button></div>
+    <div class="body">
+      <p class="wordart mid">The Workshop</p>
+      <div class="marquee" aria-hidden="true"><span>★ I build useful and fun things in my spare time ★ Some are done, some are under construction ★ Thanks for stopping by! ★</span></div>
+      <p>I build useful and fun things in my spare time: games, small tools, and apps for my family and friends.</p>
+      <p>The one that fits this work is <b>Plant Floor Detective</b>, a browser game about catching hackers on a factory floor. Each case: read the logs, find the cause, pick the fix, and pitch it to the customer.</p>
+      <p>
+        <a class="btn" href="https://the-grumpymonk.github.io/plant-floor-detective/" target="_blank" rel="noopener">🕵️ Play Plant Floor Detective</a>
+        <a class="btn" href="https://the-grumpymonk.github.io/" target="_blank" rel="noopener">🛠️ Visit The Workshop</a>
+      </p>
+    </div>
+    <div class="status" aria-hidden="true"><span>Done</span><span>Internet zone</span></div>
+  </section>
+</div>
+
+<div id="startmenu" hidden>
+  <div class="side" aria-hidden="true">RicOS 2000</div>
+  <ul role="menu" aria-label="Start menu">
+    <li role="none"><button role="menuitem" data-open="about">🙂 About me</button></li>
+    <li role="none"><button role="menuitem" data-open="story">🚀 My story</button></li>
+    <li role="none"><button role="menuitem" data-open="results">📈 Results</button></li>
+    <li role="none"><button role="menuitem" data-open="experience">💼 Experience</button></li>
+    <li role="none"><button role="menuitem" data-open="awards">🏆 Trophy Case</button></li>
+    <li role="none"><button role="menuitem" data-open="training">📚 Training</button></li>
+    <li role="none"><button role="menuitem" data-open="workshop">🛠️ The Workshop</button></li>
+    <li role="none"><hr></li>
+    <li role="none"><a role="menuitem" href="./Ric-Seaver-Resume.pdf">📄 Plain resume (PDF)</a></li>
+    <li role="none"><a role="menuitem" href="https://www.linkedin.com/in/richard-seaver" target="_blank" rel="noopener">🔗 Connect on LinkedIn</a></li>
+    <li role="none"><button role="menuitem" id="openall">🗂️ Open everything</button></li>
+  </ul>
+</div>
+
+<div id="taskbar" role="toolbar" aria-label="Taskbar">
+  <button id="startbtn" aria-haspopup="true" aria-expanded="false" aria-controls="startmenu"><span class="flag" aria-hidden="true"></span>Start</button>
+  <div id="tasks" aria-label="Open windows"></div>
+  <div id="tray"><a href="./Ric-Seaver-Resume.pdf" title="Plain resume (PDF)">📄 Plain resume</a><span class="clock" aria-hidden="true"></span></div>
+</div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var phone=function(){return window.matchMedia('(max-width:720px)').matches};
+  var z=10, tasks=$('#tasks');
+  var wins={}; $$('.win').forEach(function(w){wins[w.dataset.id]=w;});
+
+  function setActive(w){ $$('.win').forEach(function(x){x.classList.toggle('active',x===w)}); if(w){w.style.zIndex=++z;} renderTasks(); }
+  function open(id, focus){
+    var w=wins[id]; if(!w) return;
+    if(phone()) $$('.win').forEach(function(x){ if(x!==w) x.hidden=true; });
+    w.hidden=false; w.dataset.open='1'; setActive(w);
+    if(id==='results') animateBars();
+    if(focus!==false) $('.titlebar h2',w).setAttribute('tabindex','-1'), $('.titlebar h2',w).focus();
+  }
+  function close(w){ w.hidden=true; delete w.dataset.open; renderTasks(); var top=topWin(); if(top) setActive(top); }
+  function minimize(w){ w.hidden=true; renderTasks(); }
+  function topWin(){ var best=null; $$('.win').forEach(function(x){ if(!x.hidden && (!best || +x.style.zIndex>+best.style.zIndex)) best=x; }); return best; }
+  function renderTasks(){
+    tasks.innerHTML='';
+    $$('.win').forEach(function(w){
+      if(!w.dataset.open) return;
+      var b=document.createElement('button'); b.className='task'+(!w.hidden && w.classList.contains('active')?' on':'');
+      b.textContent=w.dataset.title; b.setAttribute('aria-label','Window: '+w.dataset.title);
+      b.onclick=function(){ if(!w.hidden && w.classList.contains('active')) minimize(w); else open(w.dataset.id); };
+      tasks.appendChild(b);
+    });
+  }
+  // icons: single click opens (friendlier than double-click on phones)
+  $$('[data-open]').forEach(function(b){ b.addEventListener('click',function(){ open(b.dataset.open); hideMenu(); }); });
+  $$('.win').forEach(function(w){
+    $('.close',w).addEventListener('click',function(){close(w)});
+    $('.min',w).addEventListener('click',function(){minimize(w)});
+    w.addEventListener('pointerdown',function(){ if(!w.classList.contains('active')) setActive(w); });
+    // drag
+    var bar=$('.titlebar',w), sx,sy,ox,oy,drag=false;
+    bar.addEventListener('pointerdown',function(e){ if(phone()||e.target.closest('button')) return; drag=true; sx=e.clientX; sy=e.clientY; ox=w.offsetLeft; oy=w.offsetTop; bar.setPointerCapture(e.pointerId); });
+    bar.addEventListener('pointermove',function(e){ if(!drag) return; var d=$('#desktop').getBoundingClientRect();
+      var nx=Math.max(0,Math.min(d.width-80,ox+e.clientX-sx)), ny=Math.max(0,Math.min(d.height-30,oy+e.clientY-sy)); w.style.left=nx+'px'; w.style.top=ny+'px'; });
+    bar.addEventListener('pointerup',function(){drag=false});
+    w.addEventListener('keydown',function(e){ if(e.key==='Escape'){ close(w); var ic=$('.icon[data-open="'+w.dataset.id+'"]'); if(ic) ic.focus(); } });
+  });
+  // tabs
+  var tabs=$$('.tab');
+  function selectTab(t){ tabs.forEach(function(x){ var on=x===t; x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1; document.getElementById(x.getAttribute('aria-controls')).hidden=!on; }); t.focus(); }
+  tabs.forEach(function(t,i){ t.addEventListener('click',function(){selectTab(t)});
+    t.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') selectTab(tabs[(i+1)%tabs.length]); if(e.key==='ArrowLeft') selectTab(tabs[(i-1+tabs.length)%tabs.length]); }); });
+  // bars
+  function animateBars(){ $$('.bar').forEach(function(b){ var v=+b.dataset.val,m=+b.dataset.max,mn=+b.dataset.min;
+    $('.min',b).style.left=(mn/m*100)+'%'; requestAnimationFrame(function(){ $('.fill',b).style.width=Math.min(100,v/m*100)+'%'; }); }); }
+  // start menu
+  var sb=$('#startbtn'), sm=$('#startmenu');
+  function hideMenu(){ sm.hidden=true; sb.setAttribute('aria-expanded','false'); }
+  sb.addEventListener('click',function(){ var o=sm.hidden; sm.hidden=!o; sb.setAttribute('aria-expanded',o); if(o) $('[role=menuitem]',sm).focus(); });
+  sm.addEventListener('keydown',function(e){ var items=$$('[role=menuitem]',sm), i=items.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'){e.preventDefault(); items[(i+1)%items.length].focus();}
+    if(e.key==='ArrowUp'){e.preventDefault(); items[(i-1+items.length)%items.length].focus();}
+    if(e.key==='Escape'){ hideMenu(); sb.focus(); } });
+  document.addEventListener('pointerdown',function(e){ if(!sm.hidden && !sm.contains(e.target) && e.target!==sb && !sb.contains(e.target)) hideMenu(); });
+  $('#openall').addEventListener('click',function(){
+    if(phone()){ open('about'); return; }
+    var order=['about','story','results','experience','awards','training','workshop'], d=$('#desktop').getBoundingClientRect();
+    order.forEach(function(id,i){ var w=wins[id]; w.style.left=(230+i*36)+'px'; w.style.top=(20+i*30)+'px'; open(id,false); });
+    hideMenu(); $('.titlebar h2',wins.workshop).setAttribute('tabindex','-1'); $('.titlebar h2',wins.workshop).focus();
+  });
+  // clock
+  var ck=$('#tray .clock'); function tick(){ ck.textContent=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}); } tick(); setInterval(tick,30000);
+  // initial: About me open (and Results on desktop)
+  wins.about.dataset.open='1';
+  if(!phone()){ open('results',false); }
+  open('about',false);
+  if(phone()) wins.results.hidden=true;
+})();
+</script>
+<noscript><style>.win{position:static!important;margin:12px auto!important;display:flex!important} body{overflow:auto} #taskbar,#startmenu{display:none}</style></noscript>
+</body>
+</html>
