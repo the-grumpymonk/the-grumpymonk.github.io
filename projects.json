@@ -40,7 +40,7 @@
   {
     "id": "workshop",
     "title": "The Workshop",
-    "status": "deployed",
+    "status": "in-progress",
     "kind": "app",
     "tagline": "This very page: a late-90s homepage for everything I build.",
     "about": "Every card is generated from one JSON file, so different AI tools can add projects without wrecking the design. Each tool logs its own hours and tokens.",
@@ -75,8 +75,8 @@
       }
     ],
     "started": "2026-11",
-    "updated": "2026-11",
-    "note": "Yes, it's on its own shelf."
+    "updated": "2026-12",
+    "note": "It stays under construction because it keeps getting new projects."
   },
   {
     "id": "arch-breaker-2",
@@ -168,7 +168,7 @@
   {
     "id": "primordial",
     "title": "Stonefang Arena",
-    "status": "deployed",
+    "status": "in-progress",
     "kind": "game",
     "tagline": "A prehistoric deck-builder: dinos vs. cave folk vs. time travelers.",
     "about": "Pick Thunderclaw, Emberkin or Chrononauts and build a deck to beat an AI rival, or pass-and-play on one device, before the meteor shower lands. Card art is a bright inked graphic-novel style.",
