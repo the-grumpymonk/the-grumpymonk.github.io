@@ -17,7 +17,7 @@
         "tool": "Claude Opus 5.5",
         "did": "code",
         "hours": 2.1,
-        "tokens": 29000000,
+        "tokens": null,
         "basis": "tracked"
       }
     ],
@@ -55,7 +55,7 @@
         "tool": "Claude Opus 5.5",
         "did": "code",
         "hours": 0.7,
-        "tokens": 6300000,
+        "tokens": null,
         "basis": "tracked"
       },
       {
@@ -95,14 +95,14 @@
         "tool": "Claude Fable 5.1",
         "did": "code",
         "hours": 1.5,
-        "tokens": null,
+        "tokens": 218554,
         "basis": "commits"
       },
       {
         "tool": "Claude Opus 5.5",
         "did": "code",
         "hours": 0.6,
-        "tokens": null,
+        "tokens": 101468,
         "basis": "commits"
       },
       {
@@ -147,7 +147,7 @@
         "tool": "Claude",
         "did": "code",
         "hours": 13.1,
-        "tokens": null,
+        "tokens": 3577927,
         "basis": "commits"
       },
       {
@@ -183,7 +183,7 @@
         "tool": "Claude Opus 5.5",
         "did": "code",
         "hours": 2.9,
-        "tokens": 49040459,
+        "tokens": 4154001,
         "basis": "reported"
       },
       {
@@ -197,14 +197,14 @@
         "tool": "Codex",
         "did": "code",
         "hours": 10.0,
-        "tokens": null,
+        "tokens": 158215,
         "basis": "estimate"
       },
       {
         "tool": "Grok",
         "did": "code",
         "hours": 0.4,
-        "tokens": null,
+        "tokens": 209833,
         "basis": "tracked"
       }
     ],
@@ -241,7 +241,7 @@
         "tool": "Claude Opus 5.5",
         "did": "code",
         "hours": 4.6,
-        "tokens": null,
+        "tokens": 26431,
         "basis": "commits"
       },
       {
@@ -278,7 +278,7 @@
         "tool": "Grok",
         "did": "code",
         "hours": 5.0,
-        "tokens": null,
+        "tokens": 572831,
         "basis": "estimate"
       }
     ],
@@ -308,7 +308,7 @@
         "tool": "Grok",
         "did": "code",
         "hours": 8.0,
-        "tokens": null,
+        "tokens": 1677380,
         "basis": "estimate"
       }
     ],
@@ -337,7 +337,7 @@
         "tool": "Claude",
         "did": "code",
         "hours": 7.0,
-        "tokens": null,
+        "tokens": 329536,
         "basis": "tracked"
       }
     ],
