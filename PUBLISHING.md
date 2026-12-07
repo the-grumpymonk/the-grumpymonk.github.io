@@ -23,6 +23,8 @@ This is the **only source of truth** for listing and updating projects on https:
 
 5. **Every project records who published it to the Workshop.** `publishedBy` is an array of every tool that has published or updated the listing (`Claude Code`, `Grok`, and/or `Codex`). The card shows "Published by …". Backfill from git authors, Co-Authored-By trailers, and PR origins (Cursor Agent + Grok trailer = Grok; Claude-authored commits = Claude Code).
 
+6. **Identity.** Never put Ric's real name or personal email anywhere in a repo — not in files, metadata, licenses, README credits, HTML author tags, footers, or commit authors. Always use `the-grumpymonk`, or `the-grumpymonk <345447663+the-grumpymonk@users.noreply.github.com>` where an email is required. Also replace leftover old usernames (`rseaver`, `rseaver06`, `rseaver06-ui`) in file text with `the-grumpymonk`. Do **not** rewrite git history to change old authors; report the commit counts to Ric instead. Two narrow exceptions: (a) the public `/resume` pages in this site repo are a professional resume and may use his professional name and LinkedIn; (b) do not rename Android package IDs (for example `com.seaver.arcade`), Omarchy plugin IDs (for example `rseaver06-ui.arch-breaker-2`), product names (for example Seaver TV), or local folder paths that would break installs — list those and ask Ric.
+
 ## Checklist (adding or updating a project)
 
 1. Confirm the work is in a `the-grumpymonk` GitHub repo. If it is not, push it (private first) before editing `projects.json`.
@@ -117,10 +119,10 @@ Several tools work on these projects. Each tool logs **its own** work; the page 
 - **Tokens (other tools):** only from that tool's local logs, with the same billed definition (input + output + cache creation, no cache reads). If you cannot compute it, leave `tokens` as `null`.
 - **Past work with no session times:** `node tools/estimate-hours.mjs /path/to/project-repo` (`commits`). Ask Ric about `untagged` commits before using them.
 
-**Commit identity** in every `the-grumpymonk` repo:
+**Commit identity** in every `the-grumpymonk` repo (see rule 6 above):
 
 - Author: `the-grumpymonk <345447663+the-grumpymonk@users.noreply.github.com>`
-- Never use Ric's real name or Gmail as author, or put them in the repo.
+- Never put Ric's real name or personal email anywhere in a repo (files, metadata, licenses, or commit authors). Always use `the-grumpymonk`.
 - Add a `Co-Authored-By:` trailer for the tool that did the work, for example `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` or `Co-Authored-By: Grok`.
 
 **End of every session:** commit and push your work. If it is unfinished, push a branch — do not merge a premature Deployed listing. Tell Ric what is still uncommitted or unpushed.
@@ -141,7 +143,7 @@ This is a fun hobby homepage with a late-90s look, not a résumé. Write like th
 
 ## Privacy (this repo is public)
 
-- No real names, home location, employer, job plans, family members, emails, or phone numbers. Not in JSON, images, commit messages, or code comments. That includes kids' full names, school names, and faces.
+- No real names, home location, employer, job plans, family members, emails, or phone numbers. Not in JSON, images, commit messages, or code comments. That includes kids' full names, school names, and faces. The one exception is the professional `/resume` pages, which may use his professional name and LinkedIn (see rule 6).
 - Do not render private repo URLs or advertise private repo names on the public cards. The `repo` field is for bookkeeping; Code links are only for public repos.
 - Describe projects only. Do not explain *why* the owner personally built something beyond the fun of it.
 
