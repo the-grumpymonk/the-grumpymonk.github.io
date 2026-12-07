@@ -449,7 +449,7 @@
   {
     "id": "rosin-road",
     "title": "Rosin Road",
-    "status": "deployed",
+    "status": "in-progress",
     "kind": "game",
     "tagline": "Learn the viola with Rosie, a little cake of rosin who hears you play.",
     "about": "17 levels on a winding map: open strings, the alto clef staff, finger patterns, rhythm and scales. A tuner and note hunt listen through the mic as you play.",
@@ -465,7 +465,7 @@
         "tool": "Claude Opus 5.5",
         "did": "code",
         "hours": 1.3,
-        "tokens": null,
+        "tokens": 673742,
         "basis": "commits"
       }
     ],
