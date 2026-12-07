@@ -445,5 +445,44 @@
     "started": "2026-11",
     "updated": "2026-12",
     "note": null
+  },
+  {
+    "id": "rosin-road",
+    "title": "Rosin Road",
+    "status": "deployed",
+    "kind": "game",
+    "tagline": "Learn the viola with Rosie, a little cake of rosin who hears you play.",
+    "about": "17 levels on a winding map: open strings, the alto clef staff, finger patterns, rhythm and scales. A tuner and note hunt listen through the mic as you play.",
+    "use_case": "Beginner violists practicing notes and theory between lessons.",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Web Audio"
+    ],
+    "effort": [
+      {
+        "tool": "Claude Opus 5.5",
+        "did": "code",
+        "hours": 1.3,
+        "tokens": null,
+        "basis": "commits"
+      }
+    ],
+    "color": "orange",
+    "image": "img/rosin-road.jpg",
+    "links": [
+      {
+        "label": "Play",
+        "url": "https://the-grumpymonk.github.io/rosin-road/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/the-grumpymonk/rosin-road"
+      }
+    ],
+    "started": "2026-11",
+    "updated": "2026-12",
+    "note": "Works with a real viola: allow the mic and play a note."
   }
 ]
