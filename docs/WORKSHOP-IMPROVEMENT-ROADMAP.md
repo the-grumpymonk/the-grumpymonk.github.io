@@ -6,7 +6,7 @@
 
 ## Read this first
 
-This document is the shared product and implementation brief for every human or AI agent working on The Workshop. Read it together with the root `AGENTS.md` before making changes. `AGENTS.md` remains the source of truth for repository workflow, privacy, project-entry schema, effort logging, and validation. This roadmap describes desired improvements; it does not override those rules.
+This document is the shared product and implementation brief for every human or AI agent working on The Workshop. Read it together with the root `PUBLISHING.md` before making changes. `PUBLISHING.md` remains the source of truth for repository workflow, privacy, project-entry schema, effort logging, and validation. This roadmap describes desired improvements; it does not override those rules.
 
 ## Product direction
 
@@ -30,7 +30,7 @@ The site is a living record of projects and experiments, not a résumé. Keep co
 ### P1 — Stronger project previews
 
 1. Use genuine screenshots from the actual project, not speculative mockups.
-2. Preserve the existing 16:10 image guidance in `AGENTS.md` (800×500 JPG, under 250 KB, target about 100 KB).
+2. Preserve the existing 16:10 image guidance in `PUBLISHING.md` (800×500 JPG, under 250 KB, target about 100 KB).
 3. Where useful, show more than one screenshot or a short preview. Prefer lightweight, accessible, mobile-friendly implementation; do not add a framework or dependency without owner approval.
 4. Make screenshots open a larger view only if the interaction is keyboard-accessible, has a clear close action, and respects reduced-motion preferences.
 5. Provide useful alt text. If an image is absent or fails, retain a deliberate fallback rather than a broken-image icon.
@@ -54,7 +54,7 @@ Keep current fields concise. `updated` means the project changed; it must not be
 2. Ensure animated digits are only a visual transition to the stored total; they must not imply that the underlying hours or token totals are changing. The owner chose a short count-up from just below the real total that ends on the stored value; keep this animation, and do not remove it.
 3. Confirm that totals are calculated from the underlying `effort` records and that null values remain visibly unknown rather than being fabricated.
 4. Label the basis clearly enough that visitors can distinguish tool-reported usage, tracked session time, commit-derived estimates, and owner estimates.
-5. Do not invent token usage. Follow the exact effort-recording rules in `AGENTS.md`.
+5. Do not invent token usage. Follow the exact effort-recording rules in `PUBLISHING.md`.
 
 ### P2 — Mobile and accessibility
 
@@ -128,12 +128,12 @@ A phase is complete only when:
 - The site has been previewed locally.
 - Responsive, keyboard, and reduced-motion behavior has been checked where relevant.
 - The agent reports files changed, tests run, known gaps, and anything requiring owner input.
-- Effort logging and commit conventions in `AGENTS.md` are followed.
+- Effort logging and commit conventions in `PUBLISHING.md` are followed.
 
 ## Agent handoff protocol
 
 Before starting work:
-1. Read `AGENTS.md`.
+1. Read `PUBLISHING.md`.
 2. Read this roadmap.
 3. Inspect the current implementation and relevant project repositories; do not rely on this document as proof that a feature currently exists.
 4. Identify the smallest useful phase/task and state any assumptions.
@@ -143,7 +143,7 @@ Before finishing:
 2. Preview the site if changing the UI.
 3. Update this roadmap only when priorities, decisions, or verified findings materially change.
 4. Report completed work, verification, remaining questions, and any owner approvals needed.
-5. Follow `AGENTS.md` for effort logging. Never change another tool's effort row.
+5. Follow `PUBLISHING.md` for effort logging. Never change another tool's effort row.
 
 ## Decisions reserved for the owner
 
