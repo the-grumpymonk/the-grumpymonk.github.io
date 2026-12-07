@@ -52,9 +52,9 @@ section{margin-top:34px}
 .construction span{background:#ffd400;padding:0 6px}
 .new{display:inline-block;margin-left:6px;padding:0 4px;font:900 11px/1.5 Arial,sans-serif;color:#fff;background:red;vertical-align:middle;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{visibility:hidden}}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;align-items:stretch;grid-auto-rows:var(--card-h,1fr)}
 .empty{font:700 16px var(--comic)}
-.win{background:var(--silver);color:#000;padding:3px;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px 0 var(--lo),inset 1px 1px 0 #dfdfdf,6px 6px 0 rgba(0,0,0,.6);font:14px/1.4 var(--ui)}
+.win{display:flex;flex-direction:column;height:100%;background:var(--silver);color:#000;padding:3px;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px 0 var(--lo),inset 1px 1px 0 #dfdfdf,6px 6px 0 rgba(0,0,0,.6);font:14px/1.4 var(--ui)}.win.is-min{height:auto;align-self:start;min-height:0!important}
 .tb{display:flex;align-items:center;gap:6px;padding:3px 3px 3px 5px;background:linear-gradient(90deg,var(--navy),var(--tb2));color:#fff;font-weight:700}
 .archived .tb{background:linear-gradient(90deg,#808080,#b5b5b5);color:#eee}
 .tb .ico{width:16px;height:16px;flex:none;display:grid;place-items:center;background:var(--c);border:1px solid #fff;font:900 10px/1 Arial,sans-serif;color:#fff}
@@ -64,10 +64,10 @@ section{margin-top:34px}
 .tbb button{padding:0;cursor:pointer}
 .tbb button:active{border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
 .tbb button:focus-visible{outline:1px dotted #000;outline-offset:1px}
-.fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .18s ease}
+.fold{flex:1;display:grid;grid-template-rows:1fr;min-height:0;transition:grid-template-rows .18s ease}
 .win.is-min .fold{grid-template-rows:0fr}
-.fold-in{overflow:hidden;min-height:0}
-.wb{padding:10px}
+.fold-in{overflow:hidden;min-height:0;height:100%;display:flex;flex-direction:column}
+.wb{padding:10px;flex:1;display:flex;flex-direction:column;min-height:0}
 .sunken{border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);box-shadow:inset 1px 1px 0 var(--dk)}
 .shot{aspect-ratio:16/10;position:relative;background:var(--c);overflow:hidden}
 .shot img{width:100%;height:100%;object-fit:cover;display:block}
@@ -77,9 +77,9 @@ section{margin-top:34px}
 .ph small{display:block;font-size:18px;margin-top:6px;opacity:.9}
 .stamp{position:absolute;top:8px;right:8px;padding:2px 8px;font:900 12px/1.4 "Arial Black",sans-serif;transform:rotate(4deg);border:2px solid #000}
 .s-deployed{background:var(--lime);color:#000}.s-in-progress{background:#ffd400;color:#000}.s-archived{background:#d0d0d0;color:#333}
-.win h3{margin:10px 0 2px;font:700 22px/1.15 "Times New Roman",serif;color:var(--navy);text-wrap:balance}
-.tag{margin:0 0 6px;font:italic 17px/1.35 "Times New Roman",serif;color:#222}
-.about{margin:0 0 10px;font:16px/1.45 "Times New Roman",serif}
+.win h3{margin:10px 0 2px;font:700 22px/1.15 "Times New Roman",serif;color:var(--navy);text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.tag{margin:0 0 6px;font:italic 17px/1.35 "Times New Roman",serif;color:#222;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.about{margin:0 0 10px;font:16px/1.45 "Times New Roman",serif;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 fieldset{margin:0 0 10px;padding:4px 8px 8px;border:2px groove #fff}
 legend{padding:0 4px;font-weight:700}
 table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
@@ -92,6 +92,11 @@ tfoot td{font-weight:700;background:#ffffe1}
 .tokstar{color:var(--yellow);font:700 18px/1 var(--ui);margin-left:2px;vertical-align:top}
 .meta{margin:0 0 10px;font-size:13px}
 .sticky{margin:0 0 10px;padding:6px 8px;background:#ffffa8;border:1px solid #c8c060;font:700 15px/1.3 var(--comic);color:#333;transform:rotate(-.7deg);box-shadow:2px 2px 0 rgba(0,0,0,.25)}
+.published{margin:0 0 10px;font:700 13px/1.4 var(--ui);color:#000}
+.use-clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.card-foot{margin-top:auto}
+.card-foot fieldset{max-height:11.5em;overflow:auto}
+
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-width:88px;min-height:44px;padding:0 14px;background:var(--silver);color:#000;text-decoration:none;font:700 14px var(--ui);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px 0 var(--lo)}
 .btn:first-child{outline:1px solid #000;outline-offset:-5px}
@@ -137,7 +142,7 @@ const SHELVES=[
 ];
 const COLORS={red:'#c0392b',orange:'#d35400',yellow:'#b7950b',green:'#1e8449',teal:'#138d75',blue:'#1f4fbf',purple:'#7d3cb5',pink:'#c2185b'};
 const EXT={game:'exe',tool:'exe',app:'htm',plugin:'dll',experiment:'bat',art:'bmp'};
-const BASIS={reported:'reported by the tool',tracked:'session times',commits:'from commits',estimate:'rough estimate'};
+const BASIS={logs:'from local usage logs',reported:'reported by the tool',tracked:'session times',commits:'from commits',estimate:'rough estimate'};
 const COUNT_UP_CENTS=150; // start 1.50 below the stored total (old 15 tenths), then tick hundredths
 const HOURS_TICK_MS=150; // same hours-per-second as the old 0.1 / 1500ms, with finer steps
 const TOK_TICK_MS=80; // slower than a strict 40ms so 11,024.50K → 11,024.51K is readable
@@ -288,11 +293,30 @@ document.getElementById('shelves').addEventListener('click',e=>{
   }
   if(collapsed)set.add(id);else set.delete(id);
   writeMin(set);
+  requestAnimationFrame(equalizeCards);
 });
 
+function andList(items){
+  const a=(items||[]).map(esc).filter(Boolean);
+  if(a.length===0) return '';
+  if(a.length===1) return a[0];
+  if(a.length===2) return a[0]+' and '+a[1];
+  return a.slice(0,-1).join(', ')+', and '+a[a.length-1];
+}
+function equalizeCards(){
+  const cards=[...document.querySelectorAll('.win:not(.is-min)')];
+  cards.forEach(c=>c.style.minHeight='');
+  document.documentElement.style.removeProperty('--card-h');
+  if(!cards.length) return;
+  const max=Math.max(...cards.map(c=>c.getBoundingClientRect().height));
+  const px=Math.ceil(max)+'px';
+  document.documentElement.style.setProperty('--card-h',px);
+  cards.forEach(c=>{c.style.minHeight=px});
+}
 function win(p){
   const c=COLORS[p.color]||COLORS.blue,sh=SHELVES.find(s=>s.key===p.status)||SHELVES[0];
   const ef=Array.isArray(p.effort)?p.effort:[];
+  const pubLine=Array.isArray(p.publishedBy)&&p.publishedBy.length?'Published by '+andList(p.publishedBy):'';
   const initials=esc(p.title.split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase());
   const shot=p.image?`<img src="${esc(p.image)}" alt="Screenshot of ${esc(p.title)}" loading="lazy" width="800" height="500">`
     :`<div class="ph" aria-hidden="true"><div>${initials}<small>no screenshot yet</small></div></div>`;
@@ -310,11 +334,14 @@ function win(p){
       <h3>${esc(p.title)}${isNew?'<span class="new">NEW!</span>':''}</h3>
       <p class="tag">${esc(p.tagline)}</p>
       <p class="about">${esc(p.about)}</p>
-      <fieldset><legend>What it's for</legend>${esc(p.use_case)}</fieldset>
+      <p class="published">${pubLine}</p>
+      <fieldset><legend>What it's for</legend><div class="use-clamp">${esc(p.use_case)}</div></fieldset>
+      <div class="card-foot">
       <fieldset><legend>Who built it</legend><table><thead><tr><th>Who</th><th>Did</th><th class="n">Time</th><th class="n">Tokens*</th></tr></thead><tbody>${rows}</tbody>${foot}</table></fieldset>
       <p class="meta"><b>Built in:</b> ${(p.stack||[]).map(esc).join(', ')}</p>
       ${p.note?`<p class="sticky">${esc(p.note)}</p>`:''}
       ${links?`<div class="btns">${links}</div>`:'<p class="nolink">No public demo yet.</p>'}
+      </div>
     </div>
     <div class="status"><span>${esc(p.kind)}</span><span>${fmtMonth(p.started)}${p.updated&&p.updated!==p.started?' – '+fmtMonth(p.updated):''}</span></div>
     </div></div>
@@ -345,8 +372,10 @@ function render(list){
       ${items.length?`<div class="grid">${items.map(win).join('')}</div>`:'<p class="empty">Nothing here yet!</p>'}
     </section>`}).join('');
   bootTicker();
+  requestAnimationFrame(()=>{equalizeCards();requestAnimationFrame(equalizeCards)});
 }
 
+addEventListener('resize',()=>{clearTimeout(window.__eqT);window.__eqT=setTimeout(equalizeCards,80)});
 fetch('projects.json',{cache:'no-cache'}).then(r=>{
   if(!r.ok) throw new Error('HTTP '+r.status);
   return r.json();

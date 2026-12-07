@@ -1,3 +1,3 @@
-Follow the rules in AGENTS.md. They apply to every AI tool working in this repo.
+Follow PUBLISHING.md. It is the only source of truth for publishing to The Workshop.
 
-@AGENTS.md
+@PUBLISHING.md
