@@ -17,13 +17,13 @@ This is the **only source of truth** for listing and updating projects on https:
    - **Under Construction** projects stay **private**, stay listed, and must **not** have a Code link — except an unfinished project may be public when it needs GitHub Pages for a Play link (currently Stonefang Arena / `stonefang-arena` and Rosin Road / `rosin-road`). The Workshop site repo (`the-grumpymonk.github.io`) is also public because it hosts the site.
    - **The Attic** (`archived`) projects stay **private**, stay listed, and must **not** have a Code link.
    - **Classroom Code** is an explicit exemption: it is Deployed but stays **private** and listed, with no Code link. Do not change its visibility or edit that repo (it was handed to another assistant).
-   - If a project is missing a GitHub repo, create a **private** `the-grumpymonk` repo first, then run a privacy review (working tree and `git log -p --all`, plus gitleaks or trufflehog if available). Look for secrets, tokens, keys, `.env`, keystores, Ric's real name or Gmail or any email, family emails, kids' full names, school names, addresses, kids' photos or faces, device IPs or serials, and Google/YouTube API keys. If anything is in history, do **not** rewrite history and do **not** make the repo public; leave it private, keep it listed, omit the Code link, and tell Ric. Only make a Deployed repo public when the review is clean.
+   - If a project is missing a GitHub repo, create a **private** `the-grumpymonk` repo first, then run a privacy review (working tree and `git log -p --all`, plus gitleaks or trufflehog if available). Look for secrets, tokens, keys, `.env`, keystores, personal email (Gmail or any other personal address), family emails, kids' full names, school names, addresses, kids' photos or faces, device IPs or serials, and Google/YouTube API keys. If anything is in history, do **not** rewrite history and do **not** make the repo public; leave it private, keep it listed, omit the Code link, and tell Ric. Only make a Deployed repo public when the review is clean.
 
 4. **Every project records time and usage** for each tool that worked on it, including a Ric design row. **Hours are required.** Tokens are computed from logs (see below); leave `tokens` as `null` only when no logs exist, and set `basis` so it is clear why. Token totals on the site already carry an asterisk: they are best-guess estimates from available tool logs. Never self-report a number from memory, and never inflate. For Ric's design hours, estimate them and set `"basis": "estimate"`.
 
 5. **Every project records who published it to the Workshop.** `publishedBy` is an array of every tool that has published or updated the listing (`Claude Code`, `Grok`, and/or `Codex`). The card shows "Published by …". Backfill from git authors, Co-Authored-By trailers, and PR origins (Cursor Agent + Grok trailer = Grok; Claude-authored commits = Claude Code).
 
-6. **Identity.** Never put Ric's real name or personal email anywhere in a repo — not in files, metadata, licenses, README credits, HTML author tags, footers, or commit authors. Always use `the-grumpymonk`, or `the-grumpymonk <345447663+the-grumpymonk@users.noreply.github.com>` where an email is required. Also replace leftover old usernames (`rseaver`, `rseaver06`, `rseaver06-ui`) in file text with `the-grumpymonk`. Do **not** rewrite git history to change old authors; report the commit counts to Ric instead. Two narrow exceptions: (a) the public `/resume` pages in this site repo are a professional resume and may use his professional name and LinkedIn; (b) do not rename Android package IDs (for example `com.seaver.arcade`), Omarchy plugin IDs (for example `rseaver06-ui.arch-breaker-2`), product names (for example Seaver TV), or local folder paths that would break installs — list those and ask Ric.
+6. **Identity.** Ric's real name may appear in repos (commits, credits, the resume, and other files). His personal email (Gmail or any other personal address) must never appear in any repo file or commit metadata. Always commit as `the-grumpymonk <345447663+the-grumpymonk@users.noreply.github.com>`. Do **not** rewrite git history, and do not revert username swaps that already landed. Do not rename Android package IDs (for example `com.seaver.arcade`), Omarchy plugin IDs (for example `rseaver06-ui.arch-breaker-2`), product names (for example Seaver TV), or local folder paths that would break installs — list those and ask Ric.
 
 ## Checklist (adding or updating a project)
 
@@ -122,7 +122,7 @@ Several tools work on these projects. Each tool logs **its own** work; the page 
 **Commit identity** in every `the-grumpymonk` repo (see rule 6 above):
 
 - Author: `the-grumpymonk <345447663+the-grumpymonk@users.noreply.github.com>`
-- Never put Ric's real name or personal email anywhere in a repo (files, metadata, licenses, or commit authors). Always use `the-grumpymonk`.
+- Ric's real name may appear in files, credits, and the resume. His personal email must never appear in any repo file or commit metadata.
 - Add a `Co-Authored-By:` trailer for the tool that did the work, for example `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` or `Co-Authored-By: Grok`.
 
 **End of every session:** commit and push your work. If it is unfinished, push a branch — do not merge a premature Deployed listing. Tell Ric what is still uncommitted or unpushed.
@@ -143,7 +143,7 @@ This is a fun hobby homepage with a late-90s look, not a résumé. Write like th
 
 ## Privacy (this repo is public)
 
-- No real names, home location, employer, job plans, family members, emails, or phone numbers. Not in JSON, images, commit messages, or code comments. That includes kids' full names, school names, and faces. The one exception is the professional `/resume` pages, which may use his professional name and LinkedIn (see rule 6).
+- Ric's real name may appear (see rule 6). No personal email, home location, employer, job plans, family members, or phone numbers. Not in JSON, images, commit messages, or code comments. That includes kids' full names, school names, and faces.
 - Do not render private repo URLs or advertise private repo names on the public cards. The `repo` field is for bookkeeping; Code links are only for public repos.
 - Describe projects only. Do not explain *why* the owner personally built something beyond the fun of it.
 
