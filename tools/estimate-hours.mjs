@@ -1,4 +1,5 @@
 // Estimates time spent on a project from its git history, split by AI tool.
+// Record the result in projects.json as described in PUBLISHING.md.
 // Usage: node tools/estimate-hours.mjs /path/to/project-repo
 //
 // Each commit is credited to the AI tool named in its "Co-Authored-By:" trailer
