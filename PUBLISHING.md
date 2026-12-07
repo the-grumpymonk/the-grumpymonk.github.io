@@ -168,7 +168,7 @@ These Deployed (or privacy-blocked) listings stay on the Workshop **without** a 
 |---|---|
 | `classroom-code` | Deployed but stays private by Ric's choice. Do not change visibility or edit the repo. |
 | `kid-safe-tv-launcher` | No public repo yet: local history and tree contain personal data and secrets (see the latest publishing report). Stay listed, stay private, no Code link. |
-| `deck-arcade` | Repo may exist as private; git history contains a real name in the author field. Stay listed, no Code link, do not make public (no history rewrite). |
+| `deck-arcade` | Finished, but Ric has not made it public yet. The repo stays private, stays listed, with no Code link, until he says otherwise. |
 | `tv-arcade` | Repo may exist as private; source included a keystore and a plaintext keystore password, and the package name uses a family name. Stay listed, no Code link, until Ric decides. |
 
 Archived projects (currently `arch-breaker`) are **not** exemptions; they stay private under the Attic rule.
